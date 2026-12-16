@@ -1,45 +1,60 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>weather App</title>
+    <title>Weather App</title>
     <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-<body>
+ <body>
+<div class="background"></div>
     <div class="container">
         <h1>Weather App</h1>
         <p>Welcome to the Weather App!</p>
     </div>
+
     <div class="search-box">
         <input type="text" id="city-input" placeholder="Enter city name">
-        <button id="search-button">Search</button>
-    </div>
-    <div class="weather-container">
-       <h2 id="city-name">city Name</h2>
-       <p id="country">Country</p>
-    <h1 id="temperature">temperature</h1>
-    <p id="description">Description</p>
+      <button id="search-button">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search
+</button>
     </div>
 
+    <p id="loading" style="display: none;">Loading...</p>
+    <p id="error-message"></p>
 
-  <div class ="weather-details">
-  <p> humidity: <span id="humidity">Loading...</span></p>
-  <p> Wind Speed: <span id="wind-speed">Loading...</span></p>
+    <div id="weather-results" style="display: none;">
+
+        <div class="weather-container">
+            <h2 id="city-name">City Name</h2>
+            <p id="country">Country</p>
+            <h1 id="temperature">Temperature</h1>
+            <i id="weather-icon" class="fa-solid fa-sun"></i>
+            <p id="description">Description</p>
+        </div>
+<div class="weather-details">
+    <p>
+        <i class="fa-solid fa-droplet"></i>
+        Humidity: <span id="humidity">Loading...</span>
+    </p>
+
+    <p>
+        <i class="fa-solid fa-wind"></i>
+        Wind Speed: <span id="wind-speed">Loading...</span>
+    </p>
+</div>
+
+        <section class="forecast-section">
+            <h3>5-Day Forecast</h3>
+            <div id="forecast-container"></div>
+        </section>
 
     </div>
-    <section class="forecast-section">
-    <h3 >5-Day Forecast</h3>
-    <div id="forecast-container"></div>
-</section>
 
-    <div id="forecast-container">
-        <p id="loading" style="display: none;">Loading...</p>
-<p id="error-message"></p> 
-    </div>
+    <script src="script.js"></script>
 
-    <script src="script.js"> </script>
-
- </body>
- </html>
+</body>
+</html>

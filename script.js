@@ -19,6 +19,7 @@ async function getWeather() {
     }
     errorMessage.textContent = "";
     loading.textContent = "Loading...";
+    document.getElementById("weather-results").style.display = "none";
     try {
 
         const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&countryCode=IN`;
@@ -74,34 +75,52 @@ async function getWeather() {
         temperature.textContent = `${weatherData.current.temperature_2m}°C`;
         humidity.textContent = `${weatherData.current.relative_humidity_2m}%`;
         windSpeed.textContent = `${weatherData.current.wind_speed_10m} km/h`;
-        let weatherText = "";
-        if (weatherData.current.weather_code === 0) {
-            weatherText = "Clear sky";
-        } else if (weatherData.current.weather_code === 1) {
-            weatherText = "Mainly clear";
+    
 
-        } else if (weatherData.current.weather_code === 2) {
-            weatherText = "Partly cloudy";
-        }
-        else if (weatherData.current.weather_code === 3) {
-            weatherText = "Overcast";
-        }
-        else if (weatherData.current.weather_code === 45 || weatherData.current.weather_code === 48) {
-            weatherText = "Fog";
-        }
-        else if (weatherData.current.weather_code === 51 || weatherData.current.weather_code === 53 || weatherData.current.weather_code === 55) {
-            weatherText = "Drizzle";
-        }
-        else if (weatherData.current.weather_code === 61 || weatherData.current.weather_code === 63 || weatherData.current.weather_code === 65) {
-            weatherText = "Rain";
-        }
-        else if (weatherData.current.weather_code === 71 || weatherData.current.weather_code === 73 || weatherData.current.weather_code === 75) {
-            weatherText = "Snow";
-        }
-        else if (weatherData.current.weather_code === 95 || weatherData.current.weather_code === 96 || weatherData.current.weather_code === 99) {
-            weatherText = "Thunderstorm";
-        }
-        description.textContent = weatherText;
+        // let weatherText = "";
+      let weatherIcon = document.getElementById("weather-icon");
+
+if (weatherData.current.weather_code === 0) {
+    weatherText = "Clear sky";
+    weatherIcon.className = "fa-solid fa-sun";
+
+} else if (weatherData.current.weather_code === 1) {
+    weatherText = "Mainly clear";
+    weatherIcon.className = "fa-solid fa-sun";
+
+} else if (weatherData.current.weather_code === 2) {
+    weatherText = "Partly cloudy";
+    weatherIcon.className = "fa-solid fa-cloud-sun";
+
+} else if (weatherData.current.weather_code === 3) {
+    weatherText = "Overcast";
+    weatherIcon.className = "fa-solid fa-cloud";
+
+} else if (weatherData.current.weather_code === 45 || weatherData.current.weather_code === 48) {
+    weatherText = "Fog";
+    weatherIcon.className = "fa-solid fa-smog";
+
+} else if (weatherData.current.weather_code === 51 || weatherData.current.weather_code === 53 || weatherData.current.weather_code === 55) {
+    weatherText = "Drizzle";
+    weatherIcon.className = "fa-solid fa-cloud-rain";
+
+} else if (weatherData.current.weather_code === 61 || weatherData.current.weather_code === 63 || weatherData.current.weather_code === 65) {
+    weatherText = "Rain";
+    weatherIcon.className = "fa-solid fa-cloud-showers-heavy";
+
+} else if (weatherData.current.weather_code === 71 || weatherData.current.weather_code === 73 || weatherData.current.weather_code === 75) {
+    weatherText = "Snow";
+    weatherIcon.className = "fa-solid fa-snowflake";
+
+} else if (weatherData.current.weather_code === 95 || weatherData.current.weather_code === 96 || weatherData.current.weather_code === 99) {
+    weatherText = "Thunderstorm";
+    weatherIcon.className = "fa-solid fa-cloud-bolt";
+}
+
+description.textContent = weatherText;
+        document.getElementById("weather-results").style.display = "block";
+        document.body.classList.add("blur-bg");
+      
     } catch (error) {
 
         errorMessage.textContent = "Something went wrong. Please try again.";
